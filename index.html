@@ -3,47 +3,160 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My portfolio</title>
+  <title>Emmanuel Eric 3D portfolio</title>
   <style>
     /* STYLE: colours, sizes and spacing */
-    body { margin: 0; font-family: Arial, sans-serif; line-height: 1.6; color: #10262d; }
-    header { background: #0b4253; color: white; padding: 50px 20px; text-align: center; }
-    section { max-width: 800px; margin: auto; padding: 20px; }
-    button { background: #ffd43b; border: 0; padding: 12px 20px; font-size: 16px; cursor: pointer; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 17px/1.6 Arial, sans-serif; color: #10262d; }
+    header, .dark { background: #0b4253; color: white; }
+    header { text-align: center; padding: 30px 20px 0; }
+    header img { width: 140px; border: 5px solid white; }
+    h1 { font-size: 44px; line-height: 1.1; margin: 12px 0 0; }
+    h2 { font-size: 32px; margin: 0 0 12px; }
+    h3 { margin: 18px 0 0; }
+    p { margin: 6px 0; }
+    section { padding: 45px max(20px, calc(50% - 500px)); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px 36px; }
+    .tag, button { background: #ffd43b; color: #10262d; font: bold 16px Arial; border: 0; border-radius: 4px; padding: 10px 16px; display: inline-block; }
+    button { cursor: pointer; margin: 0 4px 20px; }
+    #scene { display: block; width: 100%; height: 460px; cursor: grab; touch-action: pan-y; }
+    .dark a { color: white; overflow-wrap: anywhere; }
   </style>
 </head>
 <body>
-  <!-- CONTENT: the words people see -->
+  <!-- TOP: photo, name and 3D model -->
   <header>
-    <h1>Your Name</h1>
-    <p>Your profession</p>
-    <button id="hello">Click me</button>
-    <p id="message"></p>
+    <img src="photo.jpg" alt="Emmanuel Eric" onerror="this.remove()">
+    <h1>Emmanuel Eric</h1>
+    <p>Petroleum geologist and certified Python developer</p>
+    <p class="tag">Open to Niger Delta geoscience roles</p>
+    <canvas id="scene"></canvas>
+    <p id="caption">Niger Delta rock layers, not to scale. Drag to turn.</p>
+    <button id="open">Open the layers</button>
+    <button id="pause">Pause</button>
   </header>
 
   <section>
     <h2>About me</h2>
-    <p>Write two or three sentences about yourself.</p>
+    <p>I am a petroleum geologist from Kaltungo, Gombe State. I use Python and AI tools to interpret petrophysical, seismic, well log and production data.</p>
+    <p>I hold an M.Sc. with Distinction in Sedimentology and Petroleum Geology, and I am working on my Ph.D. at Abubakar Tafawa Balewa University, Bauchi. I have co-authored seven journal articles.</p>
+  </section>
+
+  <section class="dark">
+    <h2>Python and AI projects</h2>
+    <div class="grid">
+      <div><h3>Petrophysical analysis</h3><p>Processing data to support reservoir evaluation.</p></div>
+      <div><h3>Seismic interpretation</h3><p>Analyzing seismic data to understand the subsurface.</p></div>
+      <div><h3>Well log analysis</h3><p>Loading, plotting and interpreting well logs.</p></div>
+      <div><h3>Production history</h3><p>Studying well performance and trends over time.</p></div>
+      <div><h3>Well trajectories</h3><p>Showing the path of wells underground.</p></div>
+    </div>
   </section>
 
   <section>
-    <h2>My projects</h2>
-    <ul>
-      <li>Project one: what you did</li>
-      <li>Project two: what you did</li>
-    </ul>
+    <h2>Training and experience</h2>
+    <h3>Trainee: digital skills, project management and HSE</h3>
+    <p>Renaissance Africa Energy Company Limited and NCDMB, by Radial Circle. November 2026 to 2027, in progress.</p>
+    <h3>Trainee: oil and gas sector</h3>
+    <p>Dexterous Applied Training Institute, Port Harcourt. Sponsored by Aradel Holdings and H-PTP Energy Service. March 2025 to March 2026.</p>
+    <h3>Community Development Service Coordinator</h3>
+    <p>National Youth Service Corps, 2020.</p>
+    <h3>Geologist (quarry)</h3>
+    <p>Triacta Nigerian Limited, Kaltungo, 2018.</p>
   </section>
 
-  <section>
+  <section style="background:#f6dc9c">
+    <h2>Education and certificates</h2>
+    <div class="grid">
+      <div><h3>Education</h3><p>Ph.D. Sedimentology and Petroleum Geology, in view</p><p>M.Sc. Sedimentology and Petroleum Geology, Distinction, 2025</p><p>B.Sc. Geology, Second Class Upper, 2019</p></div>
+      <div><h3>Certificates</h3><p>Certified Python Developer</p><p>Artificial Intelligence</p><p>Project Management Foundation</p><p>Ethics and Leadership</p><p>HSE, and HSE Levels 1, 2 and 3</p></div>
+      <div><h3>Software</h3><p>Python, Petrel, Eclipse, CMG, PVTsim, MATLAB, ArcGIS, RockWare, GoCAD</p></div>
+    </div>
+  </section>
+
+  <section class="dark">
     <h2>Contact</h2>
-    <p>Email: yourname@example.com</p>
+    <p><a href="mailto:ericlamaldo750@gmail.com">ericlamaldo750@gmail.com</a></p>
+    <p>0706 629 7900 or 0807 074 7534</p>
   </section>
 
+  <!-- 3D MODEL -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script>
-    // ACTION: what happens when someone clicks
-    document.getElementById("hello").onclick = function () {
-      document.getElementById("message").textContent = "Welcome to my portfolio!";
-    };
+    const canvas = document.getElementById("scene");
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x446677, 0.9));
+    const sun = new THREE.DirectionalLight(0xffffff, 0.6);
+    sun.position.set(4, 8, 6);
+    scene.add(sun);
+    const world = new THREE.Group();
+    scene.add(world);
+
+    // Adds one shape to a group
+    function add(group, shape, color, x, y, z) {
+      const mesh = new THREE.Mesh(shape, new THREE.MeshStandardMaterial({ color }));
+      mesh.position.set(x, y, z);
+      group.add(mesh);
+      return mesh;
+    }
+
+    // Rock layers from top to bottom: colour, thickness, formation (0 Benin, 1 Agbada, 2 Akata)
+    const rocks = [[0xf0bd4f, 0.8, 0], [0x5d8587, 0.25, 1], [0xf6dc9c, 0.35, 1], [0x5d8587, 0.25, 1], [0xf6dc9c, 0.35, 1], [0x3b5361, 1, 2]];
+    const groups = [0, 1, 2].map(() => { const g = new THREE.Group(); world.add(g); return g; });
+    let level = 1.5;
+    for (const [color, thick, f] of rocks) {
+      // Each layer bends upward in the middle, like a rollover anticline
+      const shape = new THREE.BoxGeometry(7, thick, 4, 50, 1, 1), p = shape.attributes.position;
+      for (let i = 0; i < p.count; i++) if (f > 0 || p.getY(i) < 0) p.setY(i, p.getY(i) + 0.35 * Math.exp(-(p.getX(i) ** 2) / 2));
+      shape.computeVertexNormals();
+      add(groups[f], shape, color, 0, level - thick / 2, 0);
+      level -= thick;
+    }
+
+    // Drilling rig, trees and sea on the surface
+    for (const x of [-0.3, 0.3]) for (const z of [-0.3, 0.3]) {
+      const leg = add(groups[0], new THREE.CylinderGeometry(0.04, 0.04, 1.7), 0xffffff, x / 2, 2.35, z / 2);
+      leg.rotation.set(-z * 0.6, 0, x * 0.6);
+    }
+    add(groups[0], new THREE.BoxGeometry(1, 0.1, 1), 0x10262d, 0, 1.55, 0);
+    add(groups[0], new THREE.BoxGeometry(0.25, 0.15, 0.25), 0xffd43b, 0, 3.2, 0);
+    for (let i = 0; i < 22; i++) add(groups[0], new THREE.SphereGeometry(0.17, 8, 6), 0x2f7a55, -3.2 + (i % 6) * 0.45, 1.6, -1.7 + (i * 0.73) % 3.4);
+    add(groups[0], new THREE.BoxGeometry(1.5, 0.06, 4), 0x2f9dc0, 2.75, 1.52, 0);
+
+    // Well drilled down the front of the block to the oil
+    const path = new THREE.CatmullRomCurve3([[0, 1.5, 2.04], [0, 0.6, 2.04], [0.1, 0.35, 2.04], [0.7, 0.25, 2.04]].map(p => new THREE.Vector3(...p)));
+    const oil = add(world, new THREE.SphereGeometry(0.7, 24, 12), 0x10262d, 0.2, 0.42, 1.98);
+    oil.scale.set(1.2, 0.16, 0.06);
+    const well = add(world, new THREE.TubeGeometry(path, 60, 0.04, 8), 0xff5a3c, 0, 0, 0);
+
+    // Movement: turning, drilling and opening the layers
+    let moving = true, opened = false, gap = 0, turn = 0.5, time = 0, dragX = null;
+    document.getElementById("pause").onclick = e => { moving = !moving; e.target.textContent = moving ? "Pause" : "Play"; };
+    document.getElementById("open").onclick = e => { opened = !opened; e.target.textContent = opened ? "Close the layers" : "Open the layers"; document.getElementById("caption").textContent = opened ? "Top: Benin sand. Middle: Agbada sand and shale. Bottom: Akata shale." : "Niger Delta rock layers, not to scale. Drag to turn."; };
+    canvas.onpointerdown = e => { dragX = e.clientX; canvas.setPointerCapture(e.pointerId); };
+    canvas.onpointermove = e => { if (dragX !== null) { turn += (e.clientX - dragX) * 0.01; dragX = e.clientX; } };
+    canvas.onpointerup = canvas.onpointercancel = () => { dragX = null; };
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.position.set(0, 4.5, w < 600 ? 18 : 13.5);
+      camera.lookAt(0, 0.3, 0);
+      camera.updateProjectionMatrix();
+      if (moving) time += 0.016;
+      gap += ((opened ? 1 : 0) - gap) * 0.06;
+      groups.forEach((g, i) => { g.position.y = (1 - i) * 0.7 * gap; });
+      well.visible = oil.visible = gap < 0.05;
+      well.geometry.setDrawRange(0, Math.floor(60 * Math.min(1, (time % 8) / 4)) * 48);
+      world.rotation.y = turn + Math.sin(time * 0.4) * 0.5;
+      renderer.render(scene, camera);
+    }
+    animate();
   </script>
 </body>
 </html>
